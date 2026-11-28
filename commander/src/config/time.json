@@ -1,0 +1,9 @@
+{
+  "tickHz": 10,
+  "rushAM": { "startMin": 470, "endMin": 530, "realSecPerGameMin": 4 },
+  "rushPM": { "startMin": 760, "endMin": 840, "realSecPerGameMin": 3 },
+  "rushVisit": { "startMin": 540, "endMin": 570, "realSecPerGameMin": 4 },
+  "prepAMClock": 450,
+  "prepNoonClock": 540,
+  "speeds": [0, 1, 2, 3]
+}

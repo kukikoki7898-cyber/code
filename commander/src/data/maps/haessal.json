@@ -1,0 +1,86 @@
+{
+  "id": "haessal",
+  "name": "햇살초등학교",
+  "w": 40,
+  "h": 30,
+  "roads": [
+    { "id": "daero", "name": "대로", "zone": "arterial", "axis": "x", "band": [2, 5], "span": [0, 40], "lanesPerDir": 2 },
+    { "id": "west", "name": "서쪽길", "zone": "local", "axis": "y", "band": [8, 9], "span": [2, 28], "lanesPerDir": 1, "schoolZone": [10, 23] },
+    { "id": "east", "name": "동쪽길", "zone": "local", "axis": "y", "band": [30, 31], "span": [2, 30], "lanesPerDir": 1, "schoolZone": [10, 23] },
+    { "id": "school", "name": "학교앞길", "zone": "school", "axis": "x", "band": [10, 11], "span": [8, 32], "lanesPerDir": 1 },
+    { "id": "alley", "name": "후문 골목", "zone": "alley", "axis": "x", "band": [21, 21], "span": [8, 32], "lanesPerDir": 1 },
+    { "id": "south", "name": "이면도로", "zone": "local", "axis": "x", "band": [26, 27], "span": [0, 32], "lanesPerDir": 1 }
+  ],
+  "intersections": [
+    { "id": "A", "name": "A교차로", "rect": [8, 2, 2, 4], "signal": true, "major": ["daero"] },
+    { "id": "B", "name": "B교차로", "rect": [30, 2, 2, 4], "signal": true, "major": ["daero"] },
+    { "id": "J1", "name": "서쪽 학교앞 삼거리", "rect": [8, 10, 2, 2], "signal": false, "major": ["west"] },
+    { "id": "J2", "name": "서쪽 골목 삼거리", "rect": [8, 21, 2, 1], "signal": false, "major": ["west"] },
+    { "id": "D", "name": "D삼거리", "rect": [8, 26, 2, 2], "signal": false, "major": ["south"] },
+    { "id": "J3", "name": "동쪽 학교앞 삼거리", "rect": [30, 10, 2, 2], "signal": false, "major": ["east"] },
+    { "id": "J4", "name": "동쪽 골목 삼거리", "rect": [30, 21, 2, 1], "signal": false, "major": ["east"] },
+    { "id": "C", "name": "C교차로", "rect": [30, 26, 2, 2], "signal": false, "major": ["east"] }
+  ],
+  "crosswalks": [
+    { "road": "daero", "at": 7, "signal": "A" },
+    { "road": "west", "at": 7, "signal": "A" },
+    { "road": "daero", "at": 32, "signal": "B" },
+    { "road": "east", "at": 7, "signal": "B" },
+    { "road": "west", "at": 13 },
+    { "road": "east", "at": 13 },
+    { "road": "school", "at": 17 }
+  ],
+  "school": { "rect": [11, 13, 18, 8], "front": [[19, 13], [20, 13]], "back": [[19, 20], [20, 20]], "playground": [12, 13, 16, 3] },
+  "origins": [
+    { "id": "apt1", "name": "아파트 1단지", "weight": 0.35, "tiles": [[7, 9], [7, 14]] },
+    { "id": "apt2", "name": "아파트 2단지", "weight": 0.35, "tiles": [[7, 18], [7, 23]] },
+    { "id": "eastHouses", "name": "주택가", "weight": 0.12, "tiles": [[32, 18], [32, 23]] },
+    { "id": "southHouses", "name": "골목 주택", "weight": 0.10, "tiles": [[13, 25], [24, 25], [16, 25]] },
+    { "id": "northVillas", "name": "학교앞 빌라", "weight": 0.05, "tiles": [[13, 9], [24, 9]] },
+    { "id": "overDaero", "name": "대로 건너편", "weight": 0.03, "tiles": [[12, 1], [27, 1]] }
+  ],
+  "academies": [[32, 9], [32, 12]],
+  "busStop": { "road": "east", "dir": "N", "at": 15, "tile": [32, 15] },
+  "driveways": [
+    { "origin": "apt1", "road": "west", "dir": "S", "at": 9 },
+    { "origin": "apt2", "road": "west", "dir": "S", "at": 18 },
+    { "origin": "eastHouses", "road": "east", "dir": "N", "at": 19 },
+    { "origin": "academy", "road": "east", "dir": "N", "at": 9 }
+  ],
+  "entries": [
+    { "id": "W", "name": "서쪽", "road": "daero", "dir": "E" },
+    { "id": "E", "name": "동쪽", "road": "daero", "dir": "W" },
+    { "id": "SW", "name": "남서쪽", "road": "south", "dir": "E" },
+    { "id": "S", "name": "남쪽", "road": "east", "dir": "N" }
+  ],
+  "exits": [
+    { "id": "W", "road": "daero", "dir": "W" },
+    { "id": "E", "road": "daero", "dir": "E" },
+    { "id": "SW", "road": "south", "dir": "W" },
+    { "id": "S", "road": "east", "dir": "S" }
+  ],
+  "lots": [
+    { "sprite": "school", "rect": [13, 17, 10, 3] },
+    { "sprite": "playground", "rect": [24, 13, 3, 3] },
+    { "sprite": "apt_peach", "rect": [1, 8, 3, 3] },
+    { "sprite": "apt_mint", "rect": [3, 12, 3, 3] },
+    { "sprite": "apt_mint", "rect": [1, 17, 3, 3] },
+    { "sprite": "apt_peach", "rect": [3, 21, 3, 3] },
+    { "sprite": "shop_academy", "rect": [34, 8, 3, 3] },
+    { "sprite": "shop_bakery", "rect": [35, 12, 3, 3] },
+    { "sprite": "house_a", "rect": [34, 17, 2, 2] },
+    { "sprite": "house_b", "rect": [37, 18, 2, 2] },
+    { "sprite": "house_b", "rect": [34, 21, 2, 2] },
+    { "sprite": "house_a", "rect": [37, 22, 2, 2] },
+    { "sprite": "house_a", "rect": [12, 22, 2, 2] },
+    { "sprite": "house_b", "rect": [17, 22, 2, 2] },
+    { "sprite": "house_a", "rect": [21, 22, 2, 2] },
+    { "sprite": "house_b", "rect": [26, 22, 2, 2] },
+    { "sprite": "house_b", "rect": [12, 7, 2, 2] },
+    { "sprite": "shop_bakery", "rect": [18, 7, 2, 2] },
+    { "sprite": "house_a", "rect": [22, 7, 2, 2] },
+    { "sprite": "shop_academy", "rect": [26, 7, 2, 2] },
+    { "sprite": "bus_stop", "rect": [32, 15, 1, 1] }
+  ],
+  "trees": [[1, 0], [5, 0], [15, 0], [20, 0], [24, 0], [34, 0], [38, 0], [3, 29], [9, 29], [14, 29], [20, 29], [26, 29], [35, 27], [38, 26], [34, 25], [37, 15], [33, 15], [0, 12], [5, 16], [0, 25], [4, 25], [11, 14], [27, 19], [11, 19], [38, 7], [15, 8], [21, 8]]
+}
