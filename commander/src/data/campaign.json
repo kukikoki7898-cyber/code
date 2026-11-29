@@ -1,0 +1,37 @@
+{
+  "days": [
+    { "day": 1,  "weather": "clear" },
+    { "day": 2,  "weather": "clear" },
+    { "day": 3,  "weather": "clear" },
+    { "day": 4,  "weather": "clear" },
+    { "day": 5,  "weather": "clear" },
+    { "day": 6,  "weather": "clear" },
+    { "day": 7,  "weather": "rain" },
+    { "day": 8,  "weather": "clear" },
+    { "day": 9,  "weather": "clear", "event": "roadwork" },
+    { "day": 10, "weather": "rain",  "event": "roadwork" },
+    { "day": 11, "weather": "clear", "event": "roadwork" },
+    { "day": 12, "weather": "clear", "event": "openClass" },
+    { "day": 13, "weather": "rain" },
+    { "day": 14, "weather": "clear", "event": "academyOpen" },
+    { "day": 15, "weather": "snow" },
+    { "day": 16, "weather": "fog" },
+    { "day": 17, "weather": "rain" },
+    { "day": 18, "weather": "clear", "event": "sportsDay" },
+    { "day": 19, "weather": "snow" },
+    { "day": 20, "weather": "clear", "event": "inspection" }
+  ],
+  "events": {
+    "roadwork":    { "name": "도로 공사",   "desc": "학교앞길 서쪽 방향 차로가 막혀 차들이 돌아간다." },
+    "openClass":   { "name": "공개수업일", "desc": "낮 정비 대신 학부모 방문 러시(2분)가 끼어든다. 주차할 차량 40대." },
+    "academyOpen": { "name": "학원 개강일", "desc": "하교 때 학원 셔틀이 2배." },
+    "sportsDay":   { "name": "운동회",     "desc": "전 학년 13:00 동시 하교, 학부모 차량 ×3. 하교 시간 조정 불가." },
+    "inspection":  { "name": "구청 점검",   "desc": "오늘 하루 점수가 2배로 계산된다." }
+  },
+  "weather": {
+    "clear": { "name": "맑음", "icon": "☀️", "desc": "특별한 영향 없음" },
+    "rain":  { "name": "비",   "icon": "☔", "desc": "급정거 ×0.7, 학부모 차 +40%, 걷는 속도 -10%" },
+    "snow":  { "name": "눈",   "icon": "❄️", "desc": "급정거 ×0.5, 차량 속도 -30%, 학부모 차 +60%" },
+    "fog":   { "name": "안개", "icon": "🌫️", "desc": "운전자 반응 +0.5초, 먼 곳이 잘 안 보인다" }
+  }
+}

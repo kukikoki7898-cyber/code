@@ -1,0 +1,19 @@
+[
+  { "id": "crosswalk",     "name": "횡단보도",        "cat": "signal", "cost": 500000,  "upkeep": 0,     "unlock": 1, "icon": "🦓", "desc": "학생이 건널 수 있는 지점을 만든다. 차량은 보행자가 있으면 멈춘다(양보율 80%)." },
+  { "id": "crosswalkSignal","name": "횡단보도 신호등", "cat": "signal", "cost": 3000000, "upkeep": 20000, "unlock": 1, "icon": "🚦", "desc": "있는 횡단보도를 신호식으로 바꾼다. 러시 중 클릭으로 수동 전환." },
+  { "id": "junctionSignal","name": "교차로 신호",     "cat": "signal", "cost": 5000000, "upkeep": 30000, "unlock": 6, "icon": "🚥", "desc": "비신호 교차로에 신호를 단다." },
+  { "id": "yellowCarpet",  "name": "옐로카펫",        "cat": "signal", "cost": 300000,  "upkeep": 0,     "unlock": 3, "icon": "🟨", "desc": "횡단보도 옆 보도에 깐다. 그 횡단보도 무단횡단 확률 -30%." },
+  { "id": "raisedCrosswalk","name": "고원식 횡단보도", "cat": "speed",  "cost": 1500000, "upkeep": 0,     "unlock": 8, "icon": "⛰️", "desc": "횡단보도 효과 + 차량을 20 km/h로 낮춘다. 대로에는 못 둔다." },
+  { "id": "speedBump",     "name": "과속방지턱",      "cat": "speed",  "cost": 800000,  "upkeep": 0,     "unlock": 2, "icon": "〰️", "desc": "앞뒤 2타일에서 차량을 20 km/h로 낮춘다. 대로에는 못 둔다." },
+  { "id": "speedLimit",    "name": "속도 제한 변경",  "cat": "speed",  "cost": 200000,  "upkeep": 0,     "unlock": 2, "icon": "🔢", "desc": "도로 구간의 제한속도를 20/30/40/50 중 고른다. 낮추면 민원이 오른다." },
+  { "id": "speedCamera",   "name": "과속 단속 카메라","cat": "speed",  "cost": 5000000, "upkeep": 10000, "unlock": 4, "icon": "📷", "desc": "반경 8타일 안 과속 차량 비율 10% → 2%." },
+  { "id": "dropZone",      "name": "드롭존",          "cat": "drop",   "cost": 2000000, "upkeep": 0,     "unlock": 1, "icon": "🅿️", "desc": "가장자리 차로 3타일, 차량 3대가 동시에 선다. 차로를 막지 않는다." },
+  { "id": "parkingCamera", "name": "주정차 단속 카메라","cat": "drop", "cost": 4000000, "upkeep": 10000, "unlock": 5, "icon": "🎥", "desc": "반경 6타일 안 불법 정차 확률 -70%." },
+  { "id": "tow",           "name": "견인",            "cat": "drop",   "cost": 50000,   "upkeep": 0,     "unlock": 1, "icon": "🛻", "desc": "러시 중 불법 정차 차를 클릭하면 5초 뒤 치워진다. 쿨다운 15초.", "action": true },
+  { "id": "fence",         "name": "보행자 울타리",   "cat": "etc",    "cost": 200000,  "upkeep": 0,     "unlock": 3, "icon": "🚧", "desc": "타일당. 그 보도에서는 무단횡단과 뛰어들기가 없다. 드래그로 여러 칸." },
+  { "id": "oneWay",        "name": "일방통행 지정",   "cat": "etc",    "cost": 1000000, "upkeep": 0,     "unlock": 9, "icon": "➡️", "desc": "골목을 한 방향으로만. 남는 폭은 보행로가 된다. R로 방향 전환." },
+  { "id": "helper",        "name": "교통지도 도우미", "cat": "people", "cost": 0,       "upkeep": 100000,"unlock": 3, "icon": "🦺", "desc": "횡단보도에 배치. 학생을 모아 한꺼번에 건넨다. 최대 3명, 러시 중 드래그로 이동." },
+  { "id": "bus",           "name": "통학버스 증편",   "cat": "time",   "cost": 0,       "upkeep": 500000,"unlock": 7, "icon": "🚌", "desc": "버스 1대당 학부모 차량 -8%.", "panel": true },
+  { "id": "stagger",       "name": "등교 시차제",     "cat": "time",   "cost": 0,       "upkeep": 0,     "unlock": 5, "icon": "⏱️", "desc": "1–3/4–6학년 등교 시각을 따로. 20분 넘게 벌리면 민원.", "panel": true },
+  { "id": "dismissal",     "name": "하교 시간 조정",  "cat": "time",   "cost": 0,       "upkeep": 0,     "unlock": 5, "icon": "🔔", "desc": "학년별 하교 시각을 ±10분.", "panel": true }
+]

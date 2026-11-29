@@ -103,3 +103,7 @@ node test/run-review.js /tmp/web.html /tmp/preview.html /tmp/shots   # 두 탭, 
 node test/build-preview.js /tmp/preview.html
 node test/run.js /tmp/preview.html /tmp/shots   # playwright 필요
 ```
+
+## 함께 들어 있는 게임: 등굣길 지휘관
+
+학교 앞 교통 시뮬레이션 웹 게임이 `commander/`(소스)와 `docs/commander/`(빌드)에 있습니다. 자세한 내용은 [commander/README.md](commander/README.md).
