@@ -446,7 +446,7 @@ function renderPick(){
   if (canGoogle()) h = h.replace(/<\/div>$/, '<div style="margin-top:16px">' + (isLocal() ?
       '<button class="btn" data-act="gload">내 구글 시트 학급 불러오기</button>' :
       '<span class="hand" style="font-size:17px">' + esc(window.ONE_ROLE.email() || '구글 시트') + '의 학급이에요 · </span><button class="btn plain small" data-act="gotolocal">이 기기에 저장된 학급 보기</button>') + '</div></div>');
-  else if (BOOT.web && window.ONE_ROLE) h = h.replace(/<\/div>$/, '<div style="margin-top:14px"><button class="btn plain small" data-act="mode">저장 방식 바꾸기 (지금: ' + (isLocal() ? '이 기기에 저장' : '구글 시트') + ')</button></div></div>');
+  else if (BOOT.web && !BOOT.basic && window.ONE_ROLE) h = h.replace(/<\/div>$/, '<div style="margin-top:14px"><button class="btn plain small" data-act="mode">저장 방식 바꾸기 (지금: ' + (isLocal() ? '이 기기에 저장' : '구글 시트') + ')</button></div></div>');
   app.innerHTML = h;
   if (!S.classes.length) newClassModal();
 }
@@ -1070,7 +1070,7 @@ function renderSettings(){
         '<div class="chips"><button class="btn" data-act="backup">백업 파일 저장</button><button class="btn" data-act="restore">백업 파일 불러오기</button>' +
         '<button class="btn" data-act="newsheet">새 기록장으로 시작 (새 학기)</button></div>' +
         '<input type="file" id="restore-file" accept=".json,application/json" style="display:none">' +
-        '<h3 style="margin-top:10px">저장 방식</h3><div class="field"><div class="line" style="align-items:center"><span class="hand" style="font-size:19px;flex:1">로그인 없이 이 기기에 저장 중</span><button class="btn" data-act="mode">저장 방식 바꾸기</button></div></div>';
+        (BOOT.basic ? '<p class="note" style="margin-top:10px">이 앱은 기록을 어디로도 보내지 않아요. <a href="privacy.html" target="_blank" rel="noopener">개인정보 안내</a></p>' : '<h3 style="margin-top:10px">저장 방식</h3><div class="field"><div class="line" style="align-items:center"><span class="hand" style="font-size:19px;flex:1">로그인 없이 이 기기에 저장 중</span><button class="btn" data-act="mode">저장 방식 바꾸기</button></div></div>');
     } else {
     h += '<h3>기록되는 스프레드시트</h3><p class="note">지금 시트: <a href="' + esc(ad.sheetUrl) + '" target="_blank">열어 보기</a><br>새 시트로 바꾸면 명단과 쉬는 날은 따라가고, 지난 기록은 예전 시트에 남아요.' +
       (BOOT.web ? '' : ' 주소를 직접 넣을 때는 앱을 설치한 구글 계정으로 만든 시트를 쓰세요.') + '</p><div class="field">' +

@@ -121,8 +121,11 @@
   if (mode === 'choose') mode = '';
   // 구글 시트 전용 주소(…/?g): 이 주소로 열면 처음부터 구글 시트 방식으로 연다.
   if (/[?&]g(=[^&]*)?(&|$)/.test(g.location.search)) { mode = 'google'; ls('or_mode', 'google'); }
+  // 기본판(배포용): 구글 기능이 없다. 같은 기기에서 구글판을 썼더라도 늘 이 기기에 저장한다. (설정 값은 건드리지 않는다)
+  if (CFG.basic) mode = 'local';
   function isLocal() { return mode === 'local'; }
   function setMode(m) {
+    if (CFG.basic) { mode = 'local'; hideLogin(); return; }   // 기본판: 바꾸지 않고, 같은 기기의 구글판 설정도 덮어쓰지 않는다
     if (m !== mode) { books = {}; classes = {}; listAt = 0; premade = {}; }
     mode = m; ls('or_mode', m); hideLogin();
     if (m === 'local' && navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* 무시 */ } }
