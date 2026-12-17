@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>왜 만들었을까요</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=block" rel="stylesheet">
+<style>
+/* 1280x720 화면 기준. 찍을 때 1.5배(1920x1080)로 찍는다. */
+:root{--ink:#2b2a28;--paper:#f6ecd2;--white:#fffdf6;--red:#d8362b;--yellow:#f7cf3d;--blue:#3c4a8e;--green:#5fae57}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+body{font-family:'Jua',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(rgba(120,90,40,.13) 1px,transparent 1.3px);background-size:22px 22px;position:relative}
+.hand{font-family:'Gaegu','Jua',sans-serif;font-weight:700}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1280px;height:720px;opacity:0}
+.cap{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:38px;line-height:1.35}
+.cap span{background:rgba(255,253,246,.92);padding:6px 22px;border-radius:16px;box-shadow:0 3px 0 rgba(43,42,40,.12);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap b{font-weight:400;color:var(--red)}
+.paper{background:var(--white);border:3px solid var(--ink);border-radius:14px 22px 16px 24px/22px 14px 24px 16px;box-shadow:6px 8px 0 rgba(43,42,40,.18)}
+.bubble{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 22px;font-size:34px;white-space:nowrap}
+.bubble:after{content:'';position:absolute;left:30px;bottom:-16px;width:22px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.card{position:absolute;width:200px;height:150px;border:3px solid var(--ink);border-radius:14px 20px 16px 22px/20px 14px 22px 16px;padding:12px 14px;box-shadow:4px 5px 0 rgba(43,42,40,.18)}
+.card .nm{font-size:34px;line-height:1}
+.card .rl{font-size:21px;margin-top:6px;color:#3a3835}
+.card .slot{position:absolute;left:66px;bottom:12px;width:66px;height:66px;border:3px dashed rgba(43,42,40,.35);border-radius:50%;text-align:center;line-height:60px;font-size:20px;color:rgba(43,42,40,.35)}
+.card .stamp{position:absolute;left:61px;bottom:7px;width:76px;height:76px;color:var(--red);opacity:0}
+.res{position:absolute;left:150px;width:980px;height:104px;display:flex;align-items:center;padding:0 34px;font-size:44px}
+.res .ic{font-size:52px;margin-right:26px}
+.res small{font-size:26px;color:#555;margin-left:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><path id="arc" d="M 19 52 A 31 31 0 0 1 81 52"/></defs></svg>
+
+<!-- 1. 제목 -->
+<div class="scene" id="s1">
+  <div class="abs" id="t1" style="left:0;right:0;top:210px;text-align:center;font-size:96px">왜 만들었을까요?</div>
+  <div class="abs hand" id="t1b" style="left:0;right:0;top:340px;text-align:center;font-size:40px;color:#555">전자칠판 1인 1역 도장판 이야기</div>
+  <div class="abs" id="st1" style="left:930px;top:120px;width:170px;height:170px;color:var(--red)">
+    <svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <text x="50" y="59" font-size="25" fill="currentColor" text-anchor="middle" font-family="Jua">1인 1역</text></svg>
+  </div>
+</div>
+
+<!-- 2. 문제: 확인이 어렵다 -->
+<div class="scene" id="s2">
+  <div class="paper abs" id="clip" style="left:110px;top:70px;width:520px;height:470px;padding:24px 26px">
+    <div style="position:absolute;left:190px;top:-22px;width:140px;height:40px;background:#c98a4b;border:3px solid var(--ink);border-radius:10px"></div>
+    <div style="font-size:34px;margin:10px 0 14px">1인 1역 점검표</div>
+    <table id="chk" style="border-collapse:collapse;font-size:24px;width:100%">
+      <tr><td></td><td style="text-align:center">월</td><td style="text-align:center">화</td><td style="text-align:center">수</td><td style="text-align:center">목</td></tr>
+    </table>
+  </div>
+  <div class="bubble" id="b1" style="left:720px;top:110px">했니?</div>
+  <div class="bubble" id="b2" style="left:800px;top:230px;background:#d3edc4">아까 했어요!</div>
+  <div class="bubble" id="b3" style="left:700px;top:350px;background:#ffd6cb">앗, 깜빡했어요…</div>
+  <div class="cap" id="c2"><span>1인 1역을 맡겨도, 누가 했는지 <b>매일 확인하기 어려웠어요</b></span></div>
+</div>
+
+<!-- 3. 문제: 번거롭다 -->
+<div class="scene" id="s3">
+  <div class="paper abs" id="clock" style="left:150px;top:110px;width:400px;height:330px;text-align:center;padding-top:40px">
+    <div style="font-size:36px">쉬는 시간</div>
+    <div id="cd" style="font-size:120px;line-height:1.2;color:var(--red)">10:00</div>
+  </div>
+  <div class="abs" id="pile" style="left:690px;top:120px;width:420px;height:320px">
+    <div class="paper abs" style="left:30px;top:30px;width:330px;height:250px;transform:rotate(8deg)"></div>
+    <div class="paper abs" style="left:10px;top:10px;width:330px;height:250px;transform:rotate(-6deg)"></div>
+    <div class="paper abs" style="left:40px;top:20px;width:330px;height:250px;padding:20px;font-size:28px">📋 점검표<br><span class="hand" style="font-size:26px;color:#777">□ □ □ □<br>□ □ ? □<br>□ ? □ □</span></div>
+  </div>
+  <div class="cap" id="c3"><span>쉬는 시간마다 점검표를 들고 다니며 <b>표시하기도 번거로웠어요</b></span></div>
+</div>
+
+<!-- 4. 해결 -->
+<div class="scene" id="s4">
+  <div class="abs" id="so" style="left:0;right:0;top:250px;text-align:center;font-size:150px;color:var(--blue)">그래서</div>
+  <div class="abs" id="board" style="left:120px;top:36px;width:1040px;height:510px;background:#2f3338;border-radius:26px;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.18)">
+    <div id="screen" style="position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--paper);background-image:radial-gradient(rgba(120,90,40,.13) 1px,transparent 1.3px);background-size:22px 22px">
+      <div class="abs" style="left:24px;top:16px;font-size:30px">2학년 3반 <span style="background:linear-gradient(transparent 55%,var(--yellow) 55%)">1인 1역</span></div>
+      <div class="abs" style="left:560px;top:22px;font-size:22px">다 한 친구</div>
+      <div class="abs" style="left:670px;top:20px;width:200px;height:26px;border:3px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--green)"></div></div>
+      <div class="abs" id="cnt" style="left:886px;top:14px;font-size:30px">0 / 8</div>
+      <div id="cards"></div>
+      <div class="abs" id="handle" style="width:110px;height:160px;opacity:0">
+        <svg viewBox="0 0 100 145" width="110" height="160"><g stroke="#2b2a28" stroke-width="4" stroke-linejoin="round">
+        <rect x="39" y="40" width="22" height="46" fill="#c98a4b"/><circle cx="50" cy="27" r="23" fill="#e0a25e"/>
+        <path d="M14 82 h72 a8 8 0 0 1 8 8 v26 h-88 v-26 a8 8 0 0 1 8 -8 z" fill="#c98a4b"/><rect x="4" y="116" width="92" height="20" rx="4" fill="#d8362b"/></g></svg>
+      </div>
+      <div class="abs" id="finger" style="font-size:70px;opacity:0">👆</div>
+      <div class="abs" id="yay" style="left:300px;top:200px;font-size:64px;padding:12px 40px;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;opacity:0;white-space:nowrap">참 잘했어요!</div>
+    </div>
+  </div>
+  <canvas id="fx" width="1280" height="720" class="abs" style="left:0;top:0"></canvas>
+  <div class="cap" id="c4"><span>아이들이 쉬는 시간에 <b>스스로 이름표를 눌러</b> 도장을 찍게 했어요</span></div>
+</div>
+
+<!-- 5. 결과 -->
+<div class="scene" id="s5">
+  <div class="abs" style="left:0;right:0;top:60px;text-align:center;font-size:56px">선생님은 <span style="background:linear-gradient(transparent 55%,var(--yellow) 55%)">확인만</span> 하면 돼요</div>
+  <div class="res paper" id="r1" style="top:190px"><span class="ic">🗂️</span>기록은 날짜별로 자동 정리<small>엑셀로 내려받기</small></div>
+  <div class="res paper" id="r2" style="top:325px"><span class="ic">⭐</span>스티커판으로 함께 확인<small>순위 없이 우리 반 목표</small></div>
+  <div class="res paper" id="r3" style="top:460px"><span class="ic">🔒</span>로그인·설치 없이 주소만<small>기록은 그 기기에만</small></div>
+</div>
+
+<!-- 6. 마무리 -->
+<div class="scene" id="s6" style="background:var(--blue)">
+  <div class="abs" style="left:0;right:0;top:180px;text-align:center;font-size:40px;color:#c9d2ff">전자칠판 도장판</div>
+  <div class="abs" id="t6" style="left:0;right:0;top:240px;text-align:center;font-size:110px;color:#fff">우리 반 <span style="color:var(--yellow)">1인 1역</span></div>
+  <div class="abs" style="left:0;right:0;top:420px;text-align:center"><span style="display:inline-block;background:#fff;color:#1d4fb8;font-size:34px;padding:10px 30px;border-radius:30px">kukikoki7898-cyber.github.io/code/app</span></div>
+  <div class="abs hand" style="left:0;right:0;top:520px;text-align:center;font-size:36px;color:#e8ecff">게시글의 [바로 열기]를 눌러 보세요</div>
+</div>
+
+<script>
+var D = 42;   // 전체 길이(초)
+var $ = function (id) { return document.getElementById(id); };
+function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function seg(t, a, b) { return cl((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function back(x) { var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+function show(id, t, a, b, fade) { fade = fade || .45; var o = Math.min(seg(t, a, a + fade), 1 - seg(t, b - fade, b)); $(id).style.opacity = o; return o; }
+function pop(el, p, from) { el.style.opacity = cl(p * 3, 0, 1); el.style.transform = 'scale(' + ((from || .3) + (1 - (from || .3)) * back(p)) + ')'; }
+function stampSvg() { return '<svg viewBox="0 0 100 100" width="76" height="76"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.6"/><text font-size="14.5" fill="currentColor" text-anchor="middle" font-family="Jua"><textPath href="#arc" startOffset="50%">참 잘했어요</textPath></text><circle cx="50" cy="57" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44.5" cy="53" r="2.2" fill="currentColor"/><circle cx="55.5" cy="53" r="2.2" fill="currentColor"/><path d="M42 60 Q50 69 58 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'; }
+
+// 점검표: 학생 5명 x 4일, ○ 와 ? 가 차례로 채워진다
+var KIDS = ['하늘', '바다', '구름', '별', '솔'], MARKS = [['○', '○', '?', ''], ['○', '?', '○', ''], ['?', '○', '', ''], ['○', '', '?', ''], ['', '?', '○', '']];
+(function () {
+  var t = $('chk');
+  KIDS.forEach(function (k, i) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td style="padding:7px 10px 7px 0;font-size:28px">' + k + '</td>' + MARKS[i].map(function (m, j) {
+      return '<td style="width:78px;height:54px;border:2px solid #c9bfa3;text-align:center"><span class="hand mk" data-k="' + (i * 4 + j) + '" style="font-size:36px;color:' + (m === '?' ? '#d8362b' : '#2b5c9a') + ';opacity:0">' + m + '</span></td>';
+    }).join('');
+    t.appendChild(tr);
+  });
+})();
+// 칠판 이름표 8장
+var CARDS = [['하늘', '칠판 지우기'], ['바다', '우유 나르기'], ['구름', '화분 물 주기'], ['별', '창문 열기'], ['솔', '전등 끄기'], ['이든', '분리수거'], ['지안', '학급 문고'], ['태윤', '신발장 정리']];
+var COLORS = ['#ffd6cb', '#ffe4b8', '#fff0a3', '#d3edc4', '#cbe4f6', '#f9cfde', '#ffd6cb', '#d3edc4'];
+var CARD_POS = [];
+(function () {
+  var box = $('cards');
+  CARDS.forEach(function (c, i) {
+    var x = 40 + (i % 4) * 245, y = 80 + Math.floor(i / 4) * 190;
+    CARD_POS.push([x, y]);
+    var d = document.createElement('div');
+    d.className = 'card'; d.id = 'card' + i;
+    d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + COLORS[i] + ';transform:rotate(' + ((i * 37 % 7) - 3) * .5 + 'deg)';
+    d.innerHTML = '<div class="nm">' + c[0] + '</div><div class="rl">' + c[1] + '</div><div class="slot">꾹</div><div class="stamp">' + stampSvg() + '</div>';
+    box.appendChild(d);
+  });
+})();
+var TAPS = [[1, 22.0], [4, 23.4], [6, 24.8]];   // 이름표 번호, 누르는 시각
+
+// 색종이 (시각에 따라 같은 모양이 나오도록 미리 정한다)
+var PARTS = [];
+(function () { var r = 7; function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
+  for (var i = 0; i < 160; i++) PARTS.push({ x: rnd() * 1280, vy: 160 + rnd() * 260, vx: (rnd() - .5) * 120, rot: rnd() * 6, vr: (rnd() - .5) * 8, c: ['#d8362b', '#f39a2b', '#f7cf3d', '#5fae57', '#4a90c9', '#ef8fa8'][i % 6], w: 10 + rnd() * 10, h: 6 + rnd() * 8, d: rnd() * .8 });
+})();
+
+function render(t) {
+  // 1. 제목 0~5
+  show('s1', t, 0, 5);
+  pop($('t1'), seg(t, .3, 1.1), .5);
+  $('t1b').style.opacity = seg(t, 2.3, 2.9);
+  var sp = seg(t, 1.4, 1.75);
+  $('st1').style.opacity = sp > 0 ? 1 : 0;
+  $('st1').style.transform = 'scale(' + (2.6 - 1.6 * eo(sp)) + ') rotate(' + (-30 + 18 * eo(sp)) + 'deg)';
+
+  // 2. 확인이 어렵다 5~13
+  show('s2', t, 5, 13);
+  $('clip').style.transform = 'translateY(' + (40 * (1 - eo(seg(t, 5, 5.8)))) + 'px)';
+  [].forEach.call(document.querySelectorAll('.mk'), function (e) { var k = +e.getAttribute('data-k'); e.style.opacity = seg(t, 5.8 + k * .12, 6.0 + k * .12); });
+  pop($('b1'), seg(t, 7.2, 7.7)); pop($('b2'), seg(t, 8.2, 8.7)); pop($('b3'), seg(t, 9.2, 9.7));
+  $('c2').style.opacity = seg(t, 6.2, 6.8);
+
+  // 3. 번거롭다 13~19
+  show('s3', t, 13, 19);
+  var left = Math.round(600 * (1 - seg(t, 13.6, 17.6)));
+  $('cd').textContent = Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2);
+  $('pile').style.transform = 'rotate(' + (Math.sin(t * 14) * 3 * seg(t, 14, 15) * (1 - seg(t, 18, 18.6))) + 'deg)';
+  $('c3').style.opacity = seg(t, 13.8, 14.4);
+
+  // 4. 해결 19~30
+  show('s4', t, 19, 30);
+  var so = seg(t, 19.1, 19.6);
+  $('so').style.opacity = Math.min(so * 2, 1 - seg(t, 20.4, 20.8));
+  $('so').style.transform = 'scale(' + (.6 + .4 * back(so)) + ')';
+  var bp = seg(t, 20.6, 21.3);
+  $('board').style.opacity = bp; $('board').style.transform = 'translateY(' + 30 * (1 - eo(bp)) + 'px)';
+  $('c4').style.opacity = seg(t, 21.0, 21.6);
+  var done = 0, fx = null, hd = $('handle'), fg = $('finger');
+  hd.style.opacity = 0; fg.style.opacity = 0;
+  TAPS.forEach(function (tp, n) {
+    var i = tp[0], at = tp[1], p = CARD_POS[i], st = $('card' + i).querySelector('.stamp');
+    // 손가락이 와서 누르고
+    var a = seg(t, at - .7, at - .15), tap = seg(t, at - .15, at), away = seg(t, at + .1, at + .5);
+    if (t > at - .7 && t < at + .5) { fg.style.opacity = 1 - away; fg.style.left = (p[0] + 120 + (1 - eo(a)) * 160) + 'px'; fg.style.top = (p[1] + 70 + (1 - eo(a)) * 120 + tap * 10) + 'px'; }
+    // 도장 손잡이가 내려와 꾹
+    var h = seg(t, at, at + .55);
+    if (h > 0 && h < 1) { hd.style.opacity = h < .2 ? h * 5 : 1 - seg(t, at + .4, at + .55); var dn = h < .35 ? eo(h / .35) : h < .55 ? 1 : 1 - (h - .55) / .45;
+      hd.style.left = (p[0] + 45) + 'px'; hd.style.top = (p[1] - 120 + 125 * dn) + 'px'; }
+    var ink = seg(t, at + .2, at + .35);
+    st.style.opacity = ink; st.style.transform = 'scale(' + (1.3 - .3 * ink) + ') rotate(-12deg)';
+    if (t >= at + .2) done++;
+  });
+  $('cnt').textContent = done + ' / 8';
+  $('bar').style.width = (done / 8 * 100) + '%';
+  var yy = seg(t, 26.2, 26.7);
+  $('yay').style.opacity = Math.min(yy * 2, 1 - seg(t, 28.6, 29.2));
+  $('yay').style.transform = 'rotate(-3deg) scale(' + (.3 + .7 * back(yy)) + ')';
+  // 색종이
+  var cv = $('fx'), cx = cv.getContext('2d'); cx.clearRect(0, 0, 1280, 720);
+  var ft = t - 26.2;
+  if (ft > 0 && ft < 3.8) PARTS.forEach(function (q) { var tt = ft - q.d; if (tt < 0) return;
+    var y = -30 + q.vy * tt + 40 * tt * tt, x = q.x + q.vx * tt; if (y > 760) return;
+    cx.save(); cx.translate(x, y); cx.rotate(q.rot + q.vr * tt); cx.globalAlpha = 1 - seg(ft, 3, 3.8); cx.fillStyle = q.c; cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cx.restore(); });
+
+  // 5. 결과 30~37
+  show('s5', t, 30, 37);
+  ['r1', 'r2', 'r3'].forEach(function (id, k) { var p = seg(t, 30.6 + k * .9, 31.3 + k * .9); $(id).style.opacity = p; $(id).style.transform = 'translateX(' + (-80 * (1 - eo(p))) + 'px)'; });
+
+  // 6. 마무리 37~42
+  $('s6').style.opacity = seg(t, 37, 37.6);
+  pop($('t6'), seg(t, 37.4, 38.2), .6);
+}
+window.render = render; window.DURATION = D;
+render(0);
+</script>
+</body>
+</html>
