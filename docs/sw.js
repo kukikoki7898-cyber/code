@@ -7,9 +7,10 @@
  *
  * 같은 파일이 저장소 맨 위(sw.js)와 docs/sw.js 에 있다. GitHub Pages 를 어느 폴더로 설정해도 동작하게 하기 위해서다.
  */
-var CACHE = 'one-role-v1';
+var CACHE = 'one-role-v2';
 var CORE = ['./', 'index.html', 'privacy.html', 'config.js', 'manifest.json', 'icon.svg',
-  'docs/', 'docs/index.html', 'docs/privacy.html', 'docs/config.js', 'docs/manifest.json', 'docs/icon.svg'];
+  'docs/', 'docs/index.html', 'docs/privacy.html', 'docs/config.js', 'docs/manifest.json', 'docs/icon.svg',
+  'app/', 'app/index.html', 'app/privacy.html', 'app/manifest.json', 'app/icon.svg'];
 var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', function (e) {

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>우리 반 1인 1역 - 개인정보 안내</title>
+<style>
+body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; line-height: 1.7; color: #2b2a28; background: #f6ecd2; margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+h1 { font-size: 26px; margin-bottom: 6px; }
+h2 { font-size: 20px; margin-top: 34px; padding-top: 6px; border-top: 2px dashed #c9bfa3; }
+.lead { font-size: 17px; }
+.sum { background: #fffdf6; border: 2px solid #2b2a28; border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+.sum li { margin: 4px 0; }
+.q { margin: 18px 0 4px; font-weight: 700; font-size: 17px; }
+.q:before { content: 'Q. '; color: #d8362b; }
+.a { margin: 0 0 10px; }
+.a:before { content: 'A. '; font-weight: 700; color: #2b5c9a; }
+table { border-collapse: collapse; width: 100%; background: #fffdf6; margin: 8px 0; }
+th, td { border: 1px solid #c9bfa3; padding: 8px 10px; text-align: left; vertical-align: top; font-size: 15px; }
+th { background: #eaf2fb; }
+code { background: #fffdf6; border: 1px solid #c9bfa3; border-radius: 4px; padding: 0 4px; font-size: 14px; word-break: break-all; }
+a { color: #2b5c9a; }
+</style>
+</head>
+<body>
+<main>
+<h1>우리 반 1인 1역 개인정보 안내</h1>
+<p class="lead">이 앱은 <b>로그인이 없고, 서버도 없습니다.</b> 학급 이름, 학생 이름, 도장 기록은 모두 <b>앱을 연 그 기기의 브라우저에만</b> 저장되며, 만든 사람을 포함해 어디로도 보내지 않습니다.</p>
+
+<div class="sum">
+<b>한눈에 보기</b>
+<ul>
+<li>회원 가입, 로그인, 계정 연결이 없습니다.</li>
+<li>모든 기록은 그 기기의 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.</li>
+<li>앱이 외부 주소와 통신할 수 없도록 브라우저 보안 규칙을 걸어 두었습니다.</li>
+<li>광고, 방문 분석, 추적 도구를 쓰지 않습니다.</li>
+</ul>
+</div>
+
+<h2>자주 묻는 질문</h2>
+
+<p class="q">학생 이름이 어딘가로 전송되나요?</p>
+<p class="a">아니요. 기록은 브라우저의 저장 공간(localStorage)에만 있고, 앱은 어떤 서버에도 보내지 않습니다. 앱 페이지에는 "외부 주소와 통신 금지" 보안 규칙(<code>connect-src 'self'</code>)이 들어 있어, 혹시 그런 코드가 있더라도 브라우저가 막습니다.</p>
+
+<p class="q">"설정 비밀번호"는 무엇인가요? 계정 비밀번호인가요?</p>
+<p class="a">아니요. 학생들이 명단이나 설정을 바꾸지 못하게 하는 <b>설정 화면 잠금 번호</b>입니다. 계정이나 다른 서비스와 아무 관련이 없으며, 원래 번호는 저장하지 않고 되돌릴 수 없게 바꾼 값(해시)만 그 기기에 저장합니다. 다른 곳에서 쓰는 비밀번호는 넣지 마시고, 이 앱만을 위한 숫자를 정해 주세요.</p>
+
+<p class="q">기록을 다른 기기로 옮기거나 보관할 수 있나요?</p>
+<p class="a">설정 → 기록 보관에서 [기록 내려받기(엑셀)]와 [백업 파일 저장]을 누르면 선생님이 직접 파일로 받을 수 있습니다. 파일은 선생님 기기에 저장되며, 학교 기준에 맞게 보관해 주세요.</p>
+
+<p class="q">기록을 지우려면 어떻게 하나요?</p>
+<p class="a">설정 → 기록 보관 → [이 학급 지우기]를 누르면 그 기기에서 학급과 기록이 모두 지워집니다. 브라우저의 사이트 데이터를 지워도 함께 지워집니다.</p>
+
+<h2>저장되는 정보</h2>
+<table>
+<tr><th style="width:40%">정보</th><th>저장 위치</th></tr>
+<tr><td>학급 이름, 학생 번호·이름·역할, 날짜별 도장 기록, 결석, 쉬는 날</td><td>이 기기의 브라우저</td></tr>
+<tr><td>설정 잠금 번호</td><td>원래 번호가 아닌 해시 값만 이 기기의 브라우저</td></tr>
+<tr><td>운영 설정(수업 시간표, 학급 목표 등), 배경 사진</td><td>이 기기의 브라우저</td></tr>
+</table>
+
+<h2>직접 확인하는 방법</h2>
+<ol>
+<li>PC 크롬에서 앱 화면을 마우스 오른쪽 버튼으로 눌러 [페이지 소스 보기]를 고르면, 맨 위 <code>Content-Security-Policy</code> 줄에서 <code>connect-src 'self'</code>(외부 통신 금지)를 볼 수 있습니다.</li>
+<li>F12를 눌러 [Network(네트워크)] 탭을 열고 앱을 써 보면, 학급이나 도장 기록이 밖으로 나가는 요청이 없는 것을 확인할 수 있습니다.</li>
+<li>앱의 모든 코드는 <a href="https://github.com/kukikoki7898-cyber/code">GitHub 저장소</a>에 공개되어 있습니다.</li>
+</ol>
+
+<h2>그 밖에 알려 드릴 점</h2>
+<ul>
+<li>앱 화면 파일은 GitHub Pages에서, 글꼴은 Google Fonts에서 내려받습니다. 일반 웹사이트를 열 때처럼 두 곳은 접속 기록(IP 주소 등)을 남길 수 있습니다. 학생 이름이나 기록은 이 과정에 포함되지 않습니다.</li>
+<li>학생 이름은 사용하는 교사의 책임 아래 그 기기에 저장됩니다. 학교의 정보보안 기준에 맞게 사용해 주세요. 이름 대신 번호나 별명을 넣어도 똑같이 동작합니다.</li>
+<li>오류와 개선 의견은 교직원 제작 도구 게시판의 게시글 댓글로 남겨 주세요.</li>
+</ul>
+
+<p style="margin-top:36px;color:#777">고친 날: 2026년 12월 17일</p>
+<p><a href="./">앱으로 돌아가기</a></p>
+</main>
+</body>
+</html>

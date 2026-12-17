@@ -16,6 +16,16 @@
 - 토·일요일과 등록한 쉬는 날에는 쉬는 날 화면이 나옵니다.
 - 인터넷이 잠깐 끊겨도 도장은 화면에 남고, 연결되면 다시 저장합니다.
 
+## 웹 주소 두 가지
+
+| 주소 | 판 | 누가 |
+|---|---|---|
+| `https://kukikoki7898-cyber.github.io/code/app/` (짧은 주소 `…/code/`도 여기로) | **기본판**: 로그인·구글 기능 없음, 이 기기에만 저장, 외부 통신 차단(`connect-src 'self'`) | 게시판 배포용 |
+| `https://kukikoki7898-cyber.github.io/code/docs/?g` (`…/code/?g`도 여기로) | **구글판**: 이 기기 저장 또는 구글 시트 저장 선택 | 만든 선생님 |
+
+두 판은 `tools/build-web.js`가 같은 원본(`apps-script/Index.html`, `Code.gs`, `web/adapter.js`)으로 함께 만듭니다.
+같은 기기에서 두 판을 써도 기본판은 구글판의 저장 방식 설정을 바꾸지 않습니다. 게시판 등록 자료는 `등록자료/`에 있습니다.
+
 ## 두 가지 사용 방식
 
 | | 각자 설치 (Apps Script) | 웹 버전 (구글 로그인) |
@@ -96,6 +106,7 @@
 node tools/build-web.js --mock /tmp/web.html && node test/run-web.js /tmp/web.html /tmp/shots   # 웹 버전
 (cd docs && python3 -m http.server 8765 &); node test/run-csp.js http://127.0.0.1:8765/ /tmp/shots <사진>   # 배포본 보안 규칙: 기능은 되고 구글 외 전송은 막힘
 (python3 -m http.server 8765 &); node test/run-env.js /tmp/web.html /tmp/preview.html /tmp/shots http://127.0.0.1:8765/   # 기기 8종, 회전, 다크 모드, 움직임 줄이기, 느린 기기, 구글 iframe, 인터넷 끊김
+(python3 -m http.server 8765 &); node test/run-basic.js http://127.0.0.1:8765/ /tmp/shots   # 기본판: 구글 기능·요청 없음, 외부 통신 차단, 구글판 설정 보존, 인터넷 없이 열기
 node test/run-touch.js /tmp/web.html /tmp/shots   # 터치 전자칠판 흉내: 손가락 누르기, 빠른 연타, 길게 누르기, 미끄러짐
 node test/run-recheck.js /tmp/web.html /tmp/shots   # 재검토: 목표 재축하, 선생님 메뉴 비밀번호, 터치 길게 누르기, 쉬는 날 잠금, 저장 공간, 기록 정리
 node test/run-features.js /tmp/web.html /tmp/preview.html /tmp/shots   # 수업 시간 잠금, 선생님만 지우기, 학급 목표, 칭찬 음성, 백업 알림
