@@ -37,7 +37,7 @@ body{font-family:'Jua',sans-serif;color:var(--ink);background:var(--paper);
 <!-- 1. 제목 -->
 <div class="scene" id="s1">
   <div class="abs" id="t1" style="left:0;right:0;top:210px;text-align:center;font-size:96px">왜 만들었을까요?</div>
-  <div class="abs hand" id="t1b" style="left:0;right:0;top:340px;text-align:center;font-size:40px;color:#555">전자칠판 1인 1역 도장판 이야기</div>
+  <div class="abs hand" id="t1b" style="left:0;right:0;top:340px;text-align:center;font-size:40px;color:#555">꾹! 1인 1역 도장판 이야기</div>
   <div class="abs" id="st1" style="left:930px;top:120px;width:170px;height:170px;color:var(--red)">
     <svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/>
     <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -107,10 +107,10 @@ body{font-family:'Jua',sans-serif;color:var(--ink);background:var(--paper);
 
 <!-- 6. 마무리 -->
 <div class="scene" id="s6" style="background:var(--blue)">
-  <div class="abs" style="left:0;right:0;top:180px;text-align:center;font-size:40px;color:#c9d2ff">전자칠판 도장판</div>
-  <div class="abs" id="t6" style="left:0;right:0;top:240px;text-align:center;font-size:110px;color:#fff">우리 반 <span style="color:var(--yellow)">1인 1역</span></div>
-  <div class="abs" style="left:0;right:0;top:420px;text-align:center"><span style="display:inline-block;background:#fff;color:#1d4fb8;font-size:34px;padding:10px 30px;border-radius:30px">kukikoki7898-cyber.github.io/code/app</span></div>
-  <div class="abs hand" style="left:0;right:0;top:520px;text-align:center;font-size:36px;color:#e8ecff">게시글의 [바로 열기]를 눌러 보세요</div>
+  <div class="abs" style="left:0;right:0;top:170px;text-align:center;font-size:40px;color:#c9d2ff">전자칠판에 띄우면 아이들이 스스로</div>
+  <div class="abs" id="t6" style="left:0;right:0;top:230px;text-align:center;font-size:120px;color:#fff">꾹! <span style="color:var(--yellow)">1인 1역 도장판</span></div>
+  <div class="abs" style="left:0;right:0;top:430px;text-align:center"><span style="display:inline-block;background:#fff;color:#1f2340;font-size:38px;padding:12px 36px;border-radius:16px">게시글의 [앱 열기 ↗]를 눌러 보세요</span></div>
+  <div class="abs hand" style="left:0;right:0;top:540px;text-align:center;font-size:34px;color:#e8ecff">로그인·설치 없이 바로 시작</div>
 </div>
 
 <script>
@@ -162,9 +162,10 @@ var PARTS = [];
 
 function render(t) {
   // 1. 제목 0~5
-  show('s1', t, 0, 5);
-  pop($('t1'), seg(t, .3, 1.1), .5);
-  $('t1b').style.opacity = seg(t, 2.3, 2.9);
+  // 첫 장면부터 제목이 보이게 한다 (재생 전 미리보기로 쓰이므로)
+  $('s1').style.opacity = 1 - seg(t, 4.55, 5);
+  $('t1').style.opacity = 1; $('t1').style.transform = 'scale(' + (1 + .04 * Math.sin(seg(t, 0, 1.2) * Math.PI)) + ')';
+  $('t1b').style.opacity = 1;
   var sp = seg(t, 1.4, 1.75);
   $('st1').style.opacity = sp > 0 ? 1 : 0;
   $('st1').style.transform = 'scale(' + (2.6 - 1.6 * eo(sp)) + ') rotate(' + (-30 + 18 * eo(sp)) + 'deg)';

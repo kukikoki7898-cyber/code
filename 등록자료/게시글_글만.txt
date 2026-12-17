@@ -1,5 +1,5 @@
 [도구 이름]
-우리 반 1인 1역 (전자칠판 도장판)
+꾹! 1인 1역 도장판
 ##
 [만든 이유]
 (42초 소개 영상: https://kukikoki7898-cyber.github.io/code/app/why.mp4)
