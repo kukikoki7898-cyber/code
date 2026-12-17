@@ -23,6 +23,8 @@
 | `https://kukikoki7898-cyber.github.io/code/app/` (짧은 주소 `…/code/`도 여기로) | **기본판**: 로그인·구글 기능 없음, 이 기기에만 저장, 외부 통신 차단(`connect-src 'self'`) | 게시판 배포용 |
 | `https://kukikoki7898-cyber.github.io/code/docs/?g` (`…/code/?g`도 여기로) | **구글판**: 이 기기 저장 또는 구글 시트 저장 선택 | 만든 선생님 |
 
+게시판용 42초 소개 영상(`app/why.mp4`, `app/why.gif`)은 `node tools/video/render.js <출력.mp4>`로 다시 만듭니다(장면: `tools/video/why.html`).
+
 두 판은 `tools/build-web.js`가 같은 원본(`apps-script/Index.html`, `Code.gs`, `web/adapter.js`)으로 함께 만듭니다.
 같은 기기에서 두 판을 써도 기본판은 구글판의 저장 방식 설정을 바꾸지 않습니다. 게시판 등록 자료는 `등록자료/`에 있습니다.
 
